@@ -1,0 +1,1 @@
+internal record PutOrderRequest(int UserId, decimal Amount, string Description);

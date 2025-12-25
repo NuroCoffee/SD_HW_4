@@ -1,0 +1,1 @@
+internal record CreateAccountRequest(int UserId);

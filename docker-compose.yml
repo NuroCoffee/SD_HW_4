@@ -1,0 +1,44 @@
+services:
+  api-gateway:
+    build:
+      context: ./ApiGateway
+      dockerfile: gateway.dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - orders
+      - payments
+    environment:
+      - ASPNETCORE_URLS=http://+:80
+
+  orders:
+    build:
+      context: ./OrderService
+      dockerfile: order.dockerfile
+    environment:
+      - ASPNETCORE_URLS=http://+:80
+    volumes:
+      - orders-data:/app/data
+    depends_on:
+      - rabbitmq
+
+  payments:
+    build:
+      context: ./PaymentsService
+      dockerfile: payments.dockerfile
+    environment:
+      - ASPNETCORE_URLS=http://+:80
+    volumes:
+      - payments-data:/app/data
+    depends_on:
+      - rabbitmq
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+volumes:
+  orders-data:
+  payments-data:

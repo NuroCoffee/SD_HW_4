@@ -1,0 +1,1 @@
+internal record OrderPaymentCommand(Guid Id, int UserId, int OrderId, decimal Amount) { }

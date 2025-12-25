@@ -1,0 +1,1 @@
+internal record Account(int Id, int UserId, decimal Balance) { }

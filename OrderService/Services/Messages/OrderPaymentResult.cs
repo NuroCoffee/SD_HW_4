@@ -1,0 +1,1 @@
+internal record OrderPaymentResult(int OrderId, bool Successed) { }
